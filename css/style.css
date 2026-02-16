@@ -1,0 +1,1025 @@
+/* Galería de fotos */
+.galeria {
+    background: #fff;
+    padding: 40px 0;
+}
+.galeria h2 {
+    text-align: center;
+    margin-bottom: 32px;
+    font-size: 2.2rem;
+    color: #DB241B;
+}
+.galeria-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+    justify-items: center;
+}
+.galeria-grid img {
+    width: 100%;
+    max-width: 260px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 16px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.10);
+    transition: transform 0.2s;
+}
+.galeria-grid img:hover {
+    transform: scale(1.06);
+}
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap");
+
+html {
+    scroll-behavior: smooth;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    list-style: none;
+    font-family: "Poppins", sans-serif !important;
+}
+/* Evitar desbordes en imágenes en pantallas pequeñas */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1000; 
+  background: #F8C346; 
+}
+
+body {
+  background-color: #F8C346;
+  font-family: "Poppins", sans-serif;
+}
+
+.container { 
+    max-width: 1200px; 
+    margin: 0 auto; 
+    padding: 0 20px; 
+}
+
+/* Asegurar que el container dentro del header organice los elementos correctamente */
+.menu > .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* menú a los extremos, logo centrado */
+    gap: 12px;
+    position: relative; /* para posicionar el logo centrado */
+}
+
+.swiper-button-prev::after {
+    font-size: 25px;
+}
+.swiper-button-next::after {
+    font-size: 25px;
+}
+
+.swiper-button-next {
+    color: #DB241B;
+}
+.swiper-button-prev {
+    color: #DB241B;
+}
+
+.swiper-pagination-bullet {
+    background-color: #D3D2D2;
+    opacity: 1;
+}
+
+.swiper-pagination-bullet-active {
+    background-color: #DB241B;
+}
+
+.menu {
+    position: sticky;
+    top: 0;
+    left: 0;
+    width: 100%;
+    right: 0;
+    display: flex;
+    align-items: center;
+    z-index: 1000;
+    background-color: #F8C346; /* usar el amarillo del logo */
+    transition: background-color 300ms ease, padding 300ms ease, box-shadow 300ms ease;
+    padding: 18px 0; /* espacio por defecto */
+}
+
+.menu--scrolled {
+    /* Clase que se aplica desde JS cuando se hace scroll */
+    background-color: #F0B93A; /* tono ligeramente más oscuro del amarillo para scroll */
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    padding: 10px 0;
+}
+
+.navbar {
+    /* Layout: tres columnas flexibles para mantener el logo centrado */
+    display: flex;
+    align-items: center;
+    width: 100%;
+    justify-content: space-between; /* separar .menu-1 y .menu-2 hacia los extremos */
+}
+.menu-1 {
+    /* ocupar solo el espacio del contenido para quedar pegado a la izquierda */
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding-left: 28px; /* espacio desde el borde izquierdo */
+    position: relative;
+    z-index: 1200;
+}
+
+.menu-2 {
+    /* ocupar solo lo necesario en la derecha (redes sociales) */
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 18px;
+}
+
+/* Botón Productos en el header */
+.btn-header {
+    display: inline-block;
+    margin-right: 12px;
+    padding: 9px 16px;
+    background-color: #DB241B;
+    color: #FFFFFF;
+    border-radius: 24px;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 15px;
+    border: 2px solid rgba(0,0,0,0.08);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    transition: transform 150ms ease, box-shadow 150ms ease, opacity 120ms ease;
+}
+
+.btn-header:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(0,0,0,0.18); opacity: 0.95; }
+
+@media (max-width: 991px) { .btn-header { display: none; } }
+
+.menu-1 ul {
+    display: flex;
+    gap: 12px;
+}
+
+.menu-2 ul {
+    margin-right: 115px;
+    display: flex;
+    gap: 12px;
+}
+
+.logo-1 {
+    margin-left: 15px;
+    width: 0;
+    border-radius: 50%; 
+}
+.menu .logo-2 {
+    position: absolute; /* centrar visualmente en el header */
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 140px;
+    height: auto;
+    z-index: 1100;
+}
+.logo-2 {
+    width: 150px;
+    border-radius: 50%; 
+}
+
+
+
+.socials {
+    display: flex;
+}
+
+.social {
+    margin: 0 10px;
+    height: 40px;
+    width: 40px;
+    border: 1px solid #DB241B;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.social:hover {
+    background-color: #DB241B;
+}
+
+.social img {
+    margin: 0;
+    display: block;
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+}
+
+
+.menu .menu-2 { display: flex; align-items: center; justify-content: flex-end; }
+
+.menu .navbar ul li {
+    position: relative;
+    float: left;
+}
+
+.menu .navbar ul li a {
+    font-size: 18px;
+    padding: 20px;
+    color: #FFFFFF;
+    display: block;
+}
+
+.menu .navbar ul li a:hover {
+    color: #DB241B;
+}
+
+#menu {
+    display: none;
+}
+
+.menu-icono {
+    width: 25px;
+}
+
+.menu label {
+    cursor: pointer;
+    display: none;
+}
+
+
+
+.slider {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.slider-txt {
+    margin-left: 40px;
+    width: 50%;
+}
+.slider-txt h1 {
+    font-size: 56px;
+    color: #FFFFFF;
+    text-transform: uppercase;
+    font-weight: 800;
+    line-height: 1.02;
+}
+
+.slider-txt p {
+    font-size: 18px;
+    color: #A7A7A7;
+    line-height: 1.5;
+}
+
+.botones {
+    margin-top: 50px;
+}
+
+.btn-1 {
+    padding: 12px 28px;
+    border: 2px solid #DB241B;
+    color: #FFFFFF;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    margin-right: 16px;
+    border-radius: 50px;
+}
+
+.btn-1:hover {
+    background-color: #DB241B;
+}
+
+.slider-img {
+    width: 50%;
+}
+
+.slider-img img {
+    margin-right: 80px;
+    width: 520px;
+    max-width: 100%;
+    height: auto;
+    border-radius: 12px;
+    border: 8px solid #FFFFFF;
+    box-shadow: 0 14px 40px rgba(0,0,0,0.35);
+    display: block;
+}
+
+/* Ajustes para el slider principal: poner la imagen a la izquierda y el texto a la derecha */
+.slaider {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    /* El HTML original coloca primero el texto y luego la imagen; invertimos el orden visualmente */
+    flex-direction: row-reverse;
+}
+
+/* Elevar ligeramente el contenido del slider principal (.mySwiper-1): imagen + texto */
+.mySwiper-1 .slaider {
+        transform: translateY(-3px);
+        transition: transform 220ms ease;
+}
+
+@media (max-width: 991px) {
+    .mySwiper-1 .slaider {
+        transform: translateY(-12px);
+    }
+}
+
+.slaider .slider-img {
+    width: 48%;
+}
+
+.slaider .slider-text,
+.slaider .slider-txt {
+    width: 52%;
+    margin-left: 0; 
+    text-align: left;
+}
+
+.products {
+    background-color: #0a0a0a;
+    color: #FFFFFF;
+    padding: 40px 0;
+}
+
+.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 80px 0px;
+    gap: 16px;
+}
+
+.tabs label {
+    width: 15%;
+    order: 1;
+    display: block;
+    padding: 16px 0;
+    text-align: center;
+    cursor: pointer;
+    color: #CFCFCF; 
+    font-weight: 700;
+    font-size: 18px;
+    text-transform: uppercase;
+    transition: color 0.15s ease, border-bottom 0.15s ease;
+}
+
+.tabs .tab {
+    order: 99;
+    flex-grow: 1;
+    width: 100%;
+    display: none;
+    padding-top: 10px; 
+}
+
+.tabs input[type="radio"] {
+    display: none;
+}
+.tabs input[type="radio"]:checked + label {
+    border-bottom: 2px solid #DB241B;
+    color: #FFFFFF;
+}
+
+.tabs input[type="radio"]:checked + label + .tab {
+    display: block;
+}
+.product {
+   
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 18px;
+    margin: 0 8px;
+    gap: 12px;
+    text-align: center;
+}
+
+/* Elevar ligeramente las tarjetas del slider de productos (.mySwiper-2) */
+.mySwiper-2 .product {
+        transform: translateY(-18px);
+}
+
+@media (max-width: 991px) {
+    .mySwiper-2 .product {
+        transform: translateY(-8px);
+    }
+}
+
+.product-img {
+    width: 100%;
+    text-align: center;
+}
+
+.product-img h4 {
+    display: inline-block;
+    padding: 5px 8px;
+    line-height: 15px;
+    color: #FFFFFF;
+    font-size: 13px;
+    text-transform: uppercase;
+    font-weight: 800;
+    border: 2px solid #555555;
+    border-radius: 10px;
+    margin-bottom: 18px;
+}
+
+.product-img img {
+    width: 300px;
+    height: 240px;
+    max-width: 100%;
+    object-fit: contain;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+}
+
+.product-txt {
+    width: 100%;
+    margin-left: 0;
+    text-align: center;
+}
+
+.product-txt .price {
+    display: block;
+    margin-top: 8px;
+    font-size: 18px;
+}
+
+.product-txt h4 {
+    color: #FFFFFF;
+    font-size: 18px;
+    text-transform: uppercase;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+.product-txt p {
+    color: #CFCFCF;
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.product-txt span {
+    color: #FFFFFF;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.info {
+    padding: 80px 0px;
+    display: block;
+}
+
+
+.info.container,
+.info > .container {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+
+.info--dark {
+    background-color: #0a0a0a;
+    color: #FFFFFF;
+}
+
+.info--dark .info-txt p {
+    color: #CFCFCF;
+}
+
+.info--dark .btn-2 {
+    background-color: #DB241B;
+}
+
+.info-img {
+    width: 50%;
+}
+
+.info-img img {
+    width: 500px;
+    height: 250px;
+    object-fit: cover;
+}
+
+
+.info--dark > .container {
+    flex-direction: row-reverse;
+}
+.info--dark .info-img img {
+    border-radius: 12px;
+}
+
+/* Esquinas redondeadas también para la sección intermedia (info.container) */
+.info.container .info-img img {
+    border-radius: 12px;
+}
+
+/* Sección ¿Por qué elegirnos? */
+.why {
+        padding: 60px 0;
+        display: flex;
+        align-items: center;
+        gap: 32px;
+}
+.why-img {
+        flex: 0 0 420px;
+}
+.why-img img {
+        width: 100%;
+        height: auto;
+        border-radius: 12px;
+        display: block;
+}
+.why-txt {
+        flex: 1 1 0;
+}
+.why-txt h2 {
+        font-size: 36px;
+        margin-bottom: 12px;
+        color: #0d0d0d;
+}
+.why-list {
+        list-style: disc;
+        margin-left: 18px;
+        color: #333333;
+        font-size: 18px;
+        line-height: 1.6;
+}
+
+@media (max-width: 991px) {
+    .why {
+        flex-direction: column;
+        text-align: center;
+    }
+    .why-img {
+        width: 80%;
+        max-width: 420px;
+    }
+    .why-list {
+        margin-left: 0;
+        list-style: none;
+        padding: 0;
+    }
+    .why-list li::before {
+        content: "• ";
+        color: #DB241B;
+        display: inline-block;
+        width: 1em;
+        margin-left: -1em;
+    }
+}
+
+.info-txt {
+    width: 50%;
+}
+
+.info-txt h2 {
+    font-size: 48px;
+    color: #FFFFFF;
+    font-weight: 800;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+}
+
+.info-txt p {
+    font-size: 16px;
+    color: #A7A7A7;
+    margin-bottom: 28px;
+}
+
+.btn-2 {
+    display: inline-block;
+    padding: 15px 35px;
+    background-color: #DB241B;
+    color: #FFFFFF;
+    font-weight: 800;
+    text-transform: uppercase;
+    border-radius: 50px;
+}
+
+.btn-2:hover {
+    background-color: #ab1c15;
+}
+
+.horario {
+    padding: 60px 0px;
+    background-color: #F8C346; /* cambiar a amarillo del cuerpo */
+    width: 100%;
+}
+
+.horario-info h2 {
+    font-size: 40px;
+    color: #0d0d0d; /* texto oscuro sobre fondo amarillo */
+    font-weight: 800;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+}
+
+.horario-txt {
+    display: flex;
+    justify-content: space-between;
+}
+
+.txt {
+    color: #FFFFFF;
+}
+
+.txt h4 {
+    font-size: 18px;
+    color: #A7A7A7;
+    margin-bottom: 30px;
+}
+
+.txt {
+    color: #0d0d0d; /* texto principal oscuro para contraste */
+}
+.txt h4 {
+    font-size: 18px;
+    color: #333333; /* subtítulos ligeramente más claros */
+    margin-bottom: 30px;
+}
+.map {
+    width: 100%;
+    height: 420px;
+    border: none;
+    display: block;
+    filter: grayscale(100%) invert(92%) contrast(93%);
+}
+
+.footer {
+  background-color: #dfae0b;
+  color: #ffffff;
+  padding: 50px 20px 20px;
+  font-family: 'Poppins', sans-serif;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 30px;
+}
+
+.footer-box h3,
+.footer-box h4 {
+  color: #f8c346;
+  margin-bottom: 15px;
+}
+
+.footer-box p {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.footer-box ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-box ul li {
+  margin-bottom: 8px;
+}
+
+.footer-box ul li a {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.3s;
+}
+
+.footer-box ul li a:hover {
+  color: #0f0f0e;
+}
+
+.social-links a {
+  display: inline-block;
+  margin-right: 10px;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.3s;
+}
+
+.social-links a:hover {
+  color: #f8c346;
+}
+
+
+
+.footer-bottom {
+  margin-top: 30px;
+  text-align: center;
+  border-top: 1px solid #444;
+  padding-top: 15px;
+  font-size: 13px;
+  color: #ccc;
+}
+
+
+.links {
+    flex: 1 1 200px;
+}
+
+.links h4 {
+    color: #FFFFFF;
+    text-transform: uppercase;
+    margin-bottom: 25px;
+}
+
+.links ul li a {
+  color: #FFFFFF;
+  font-size: 16px;
+  margin-bottom: 5px;
+  display: inline-block;
+}
+
+/* Botón flotante de WhatsApp */
+ .whatsapp-float {
+    position: fixed;
+    right: 32px;
+    bottom: 80px;
+    width: 110px;
+    height: 110px;
+    background: #25D366;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 18px 48px rgba(0,0,0,0.25);
+    z-index: 2200;
+    transition: transform 150ms ease, opacity 150ms ease;
+    opacity: 0.95;
+    border: 4px solid #fff;
+}
+.whatsapp-float:hover { transform: translateY(-6px); }
+.whatsapp-float svg {
+    display: block;
+    width: 80px;
+    height: 80px;
+}
+
+@media (max-width: 520px) {
+    .whatsapp-float { right: 10px; bottom: 24px; width: 80px; height: 80px; }
+    .whatsapp-float svg { width: 60px; height: 60px; }
+}
+
+@media (max-width: 991px) {
+
+  .menu {
+    padding: 20px;
+    justify-content: space-between;
+  }
+
+  .menu-2 {
+    display: none;
+  }
+
+  .logo-1 {
+    width: 100px;
+  }
+
+  .logo-2 {
+    width: 0;
+  }
+
+  .menu label {
+      display: initial;
+  }
+
+  .menu .navbar {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background-color: #181818;
+      display: none;
+  }
+
+  /* En móvil dejar el logo en flujo (no absoluto) para evitar solapamientos */
+  .menu .logo-2 {
+      position: static;
+      transform: none;
+      width: 100px;
+      margin: 0 auto;
+  }
+
+  .menu .navbar ul li {
+      width: 100%;
+  }
+
+  .menu-1 ul {
+      flex-direction: column;
+      gap: 0;
+  }
+
+  #menu:checked ~ .navbar {
+    display: initial;
+  }
+
+
+  .slider {
+      flex-direction: column;
+  }
+
+  .slider-txt {
+      margin-left: 0;
+      width: 100%;
+      text-align: center;
+      margin-bottom: 50px;
+  }
+
+  .slider-txt h1 {
+      font-size: 50px;
+  }
+
+  .slider-txt p {
+      font-size: 16px;
+  }
+
+  .btn-1 {
+      padding: 10px 25px;
+      font-size: 14px;
+  }
+
+  .slider-img {
+      width: 100%;
+      text-align: center;
+  }
+
+  .slider-img img {
+            margin-right: 0px;
+            width: 300px;
+            border-radius: 10px;
+            border: 6px solid #FFFFFF;
+            box-shadow: 0 10px 28px rgba(0,0,0,0.3);
+  }
+
+  /* Slider principal (mySwiper-1) en columna para mobile */
+  .slaider {
+      flex-direction: column;
+      text-align: center;
+  }
+  .slaider .slider-img,
+  .slaider .slider-text,
+  .slaider .slider-txt {
+      width: 100%;
+  }
+
+  .swiper-horizontal > .swiper-pagination-bullets,
+  .swiper-pagination-bullets, .swiper-pagination-horizontal,
+  .swiper-pagination-custom,
+  .swiper-pagination-fraction {
+      bottom: -7px;
+  }
+
+  .tabs {
+      padding: 50px 30px;
+  }
+
+  .tabs label {
+      width: 33%;
+  }
+
+  .info {
+      padding: 30px;
+      flex-direction: column;
+  }
+
+  .info-img {
+      width: 100%;
+      text-align: center;
+  }
+
+  .info-img img {
+      width: 400px;
+      height: 200px;
+      margin-bottom: 25px;
+  }
+
+  .info-txt {
+      width: 100%;
+      text-align: center;
+  }
+
+  .info-txt h2 {
+      font-size: 50px;
+  }
+
+  .info-txt p {
+      font-size: 16px;
+  }
+
+  .btn-1 {
+      font-size: 16px;
+  }
+
+  .horario {
+      padding: 30px;
+      text-align: center;
+  }
+
+  .horario-info h2 {
+      font-size: 50px;
+      margin-bottom: 15px;
+  }
+
+  .horario-txt {
+      flex-direction: column;
+  }
+
+  .socials {
+      justify-content: center;
+  }
+
+  .footer {
+      padding: 30px;
+  }
+
+  .footer > .container {
+      flex-direction: column;
+      text-align: center;
+  }
+
+  .links h4 {
+      margin: 25px 0px 10px 0px;
+  }
+
+ .html {
+  scroll-behavior: smooth;
+}
+
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 0 16px;
+    }
+    .tabs {
+        padding: 40px 16px;
+    }
+    .tabs label {
+        width: 50%;
+        font-size: 16px;
+    }
+    .product {
+        margin: 0;
+        padding: 16px;
+    }
+    .product-img img {
+        width: 100%;
+        max-width: 260px;
+        height: auto;
+    }
+    .info-img img {
+        width: 100%;
+        height: auto;
+    }
+    .horario-info h2 {
+        font-size: 40px;
+    }
+    .map {
+        height: 320px;
+    }
+}
+
+@media (max-width: 480px) {
+    .menu {
+        padding: 16px 0;
+    }
+    .menu .logo-2 {
+        width: 80px;
+    }
+    .slider-txt h1 {
+        font-size: 38px;
+    }
+    .info-txt h2 {
+        font-size: 38px;
+    }
+    .tabs label {
+        width: 100%;
+    }
+    .product-img img {
+        max-width: 220px;
+    }
+    .social {
+        height: 36px;
+        width: 36px;
+        margin: 0 6px;
+    }
+    .social img {
+        width: 24px;
+        height: 24px;
+    }
+}
